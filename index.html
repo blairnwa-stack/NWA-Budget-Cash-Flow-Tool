@@ -1303,12 +1303,12 @@ function loadExample() {
   document.getElementById('expense-tbody').innerHTML = '';
   // a typical Gold Coast couple: two school-age kids, a dog, a home loan and one investment property (nett incomes)
   var inc = [
-    ['Person 1','Salary','yearly',95000], ['Person 2','Salary','yearly',55000], ['IP - Example','Rent','weekly',620]
+    ['Person 1','Salary','yearly',95000], ['Person 2','Salary','yearly',55000], ['IP - 14 Example St','Rent','weekly',620]
   ];
   var ex = [
     ['Bills - Home','Electricity','monthly',180], ['Bills - Home','Gas','monthly',50], ['Bills - Home','Home & Contents','yearly',2400],
     ['Bills - Home','Internet','monthly',90], ['Bills - Home','Mobile','monthly',100], ['Bills - Home','Water','yearly',1400],
-    ['Bills - Home','Rates','yearly',2600], ['Bills - Home','Home Loan','monthly',3400],
+    ['Bills - Home','Rates','yearly',2600], ['Bills - Home','Home Loan','monthly',3400,{ owing: 550000, rate: 6.09, rt: 'variable', rep: 'pi' }],
     ['Bills - Home','Docs/Meds','monthly',80], ['Bills - Home','Insurance (Health)','monthly',380], ['Bills - Home','Clothing','yearly',2400],
     ['Bills - Home','Maintenance','yearly',1500], ['Bills - Home','Subscriptions','monthly',60], ['Bills - Home','Bank Fees','yearly',120],
     ['Emergency','Emergency','yearly',2400], ['Entertainment','Entertainment','yearly',1800], ['Everyday','Alcohol','weekly',30],
@@ -1319,10 +1319,21 @@ function loadExample() {
     ['Transport','Servicing / Tyres','yearly',1200], ['Transport','Tolls / Parking','weekly',15], ['Transport','Public Transport','weekly',10],
     ['Kids','School Fees','yearly',1500], ['Kids','Uniforms / Books','yearly',600], ['Kids','Activities / Sport','yearly',1800],
     ['Pets','Pet Food','monthly',60], ['Pets','Vet','yearly',500], ['Pets','Pet Insurance','monthly',45], ['Pets','Grooming / Boarding','yearly',300],
-    ['IP - Example','Home Loan','monthly',2600], ['IP - Example','Expenses','yearly',8500]
+    ['IP - 14 Example St','Home Loan','monthly',2600,{ owing: 480000, rate: 6.39, rt: 'variable', rep: 'io' }], ['IP - 14 Example St','Expenses','yearly',8500]
   ];
   inc.forEach(function(r){ var s={name:r[0],type:r[1]}; s[r[2]]=r[3]; addIncomeRow(s); });
-  ex.forEach(function(r){ var s={category:r[0],expense:r[1]}; s[r[2]]=r[3]; var t=debtGuess(r[0],r[1]); if (t) s.debt={type:t}; addExpenseRow(s); });
+  ex.forEach(function(r){ var s={category:r[0],expense:r[1]}; s[r[2]]=r[3]; var t=debtGuess(r[0],r[1]); if (t) { s.debt={type:t}; if (r[4]) for (var k in r[4]) s.debt[k]=r[4][k]; } addExpenseRow(s); });
+  // matching assets, and a fresh Home Loan Calculator that picks up the home loan's balance and rate
+  try {
+    alSet({ v: 2, assets: [
+      { name: 'Home', type: 'Home (owner-occupied)', val: '950000' }, { name: '14 Example St', type: 'Investment property', val: '680000' },
+      { name: 'Cash / savings', type: 'Cash / savings', val: '20000' }, { name: 'Super \u2013 Person 1', type: 'Super', val: '180000' },
+      { name: 'Super \u2013 Person 2', type: 'Super', val: '110000' }, { name: 'Vehicles', type: 'Vehicle', val: '35000' } ] });
+    WI_BAL = { 'IP - 14 Example St||Home Loan': '480000' }; wiSig = '';
+    var lc = loanCandidates()[0], nl = newLoan();
+    if (lc) { nl.sel = lc.key; nl.principal = String(lc.owing || ''); nl.rate = String(lc.rate || ''); nl.pay = String(Math.round(lc.monthly)); }
+    setLoanData({ active: 0, loans: [nl] });
+  } catch (e) { console.error(e); }
   updateAll();
   showToast('Example budget loaded \u2014 overwrite the figures with your own', 'success');
 }
