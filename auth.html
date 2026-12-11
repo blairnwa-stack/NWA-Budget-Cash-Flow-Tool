@@ -141,12 +141,28 @@
     <label>Password</label>
     <input type="password" id="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')submitForm()">
 
+    <div id="consent-wrap" style="display:none;margin:-4px 0 14px;font-size:0.72rem;color:#64748b;line-height:1.5;">
+      <label style="display:flex;gap:8px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:0.72rem;color:#64748b;margin:0;">
+        <input type="checkbox" id="consent" style="width:auto;margin:3px 0 0;">
+        <span>I understand this tool stores the budget information I enter so I can return to it later, that it is for illustrative purposes only and is not financial advice, and I consent to National Wealth Advisory handling this information in line with its privacy policy.</span>
+      </label>
+    </div>
     <button class="btn-primary" onclick="submitForm()" id="submit-btn">Sign In</button>
+    <div class="toggle" id="forgot-wrap" style="margin:-2px 0 4px;"><a onclick="forgotPassword()">Forgot password?</a></div>
 
     <div class="toggle">
       <span id="toggle-text">Don't have an account?</span>
       <a onclick="toggleMode()" id="toggle-link">Sign up</a>
     </div>
+  </div>
+
+  <div class="card" id="recovery-card" style="display:none;">
+    <h2>Set a new password</h2>
+    <p class="subtitle">Choose a new password for your account</p>
+    <div class="msg" id="rmsg"></div>
+    <label>New password</label>
+    <input type="password" id="newpass" placeholder="At least 6 characters" onkeydown="if(event.key==='Enter')setNewPassword()">
+    <button class="btn-primary" onclick="setNewPassword()">Update password</button>
   </div>
 
   <div class="powered">Powered by National Wealth Advisory</div>
@@ -158,10 +174,40 @@
 
   let isSignUp = false;
 
+  // Password-recovery link? Show the new-password form instead of redirecting
+  let recovering = /type=recovery/.test(window.location.hash);
+  if (recovering) showRecovery();
+  sb.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') { recovering = true; showRecovery(); } });
+
   // Already logged in? Go straight to app
   sb.auth.getSession().then(({ data }) => {
-    if (data.session) window.location.href = 'index.html';
+    if (data.session && !recovering) window.location.href = 'index.html';
   });
+
+  function showRecovery() {
+    document.querySelectorAll('.card').forEach(c => c.style.display = 'none');
+    document.getElementById('recovery-card').style.display = 'block';
+  }
+
+  async function forgotPassword() {
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('msg');
+    if (!email) { msg.textContent = 'Enter your email address above first, then click Forgot password.'; msg.className = 'msg error'; return; }
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/auth.html' });
+    if (error) { msg.textContent = error.message; msg.className = 'msg error'; return; }
+    msg.textContent = 'If an account exists for that email, a password reset link is on its way. Check your inbox.';
+    msg.className = 'msg success';
+  }
+
+  async function setNewPassword() {
+    const pw = document.getElementById('newpass').value;
+    const m = document.getElementById('rmsg');
+    if (pw.length < 6) { m.textContent = 'Password must be at least 6 characters.'; m.className = 'msg error'; return; }
+    const { error } = await sb.auth.updateUser({ password: pw });
+    if (error) { m.textContent = error.message; m.className = 'msg error'; return; }
+    m.textContent = 'Password updated. Taking you to your budget...'; m.className = 'msg success';
+    setTimeout(() => window.location.href = 'index.html', 1200);
+  }
 
   async function submitForm() {
     const email    = document.getElementById('email').value.trim();
@@ -176,6 +222,11 @@
       return;
     }
 
+    if (isSignUp && !document.getElementById('consent').checked) {
+      msg.textContent = 'Please tick the box to confirm you understand and consent before creating an account.';
+      msg.className = 'msg error';
+      return;
+    }
     btn.textContent = 'Please wait...';
     btn.disabled = true;
 
@@ -208,6 +259,8 @@
     document.getElementById('toggle-text').textContent   = isSignUp ? 'Already have an account?' : "Don't have an account?";
     document.getElementById('toggle-link').textContent   = isSignUp ? 'Sign in' : 'Sign up';
     document.getElementById('msg').className = 'msg';
+    document.getElementById('consent-wrap').style.display = isSignUp ? 'block' : 'none';
+    document.getElementById('forgot-wrap').style.display  = isSignUp ? 'none' : 'block';
   }
 </script>
 </body>
