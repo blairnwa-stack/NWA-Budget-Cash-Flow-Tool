@@ -433,7 +433,10 @@ canvas.pie { display: block; }
 .ins-bar { height:7px; background:var(--border); border-radius:4px; overflow:hidden; margin-top:4px; }
 .ins-bar > div { height:100%; background:var(--green); }
 .demo-banner { display:none; background:#eff6ff; border-bottom:1.5px solid #bfdbfe; color:#1e40af; font-size:0.74rem; font-weight:600; padding:8px 28px; }
-body.demo .demo-banner { display:block; }
+body.demo #btn-clients { display:none !important; }
+body.demo .demo-banner { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; justify-content:space-between; }
+.demo-banner .demo-signup { color:#fff; background:#2563eb; border-radius:6px; padding:5px 12px; text-decoration:none; white-space:nowrap; }
+.demo-banner .demo-signup:hover { background:#1d4ed8; }
 .view-banner { display:none; background:#fffbeb; border-bottom:1.5px solid #fde68a; color:#92400e; font-size:0.74rem; font-weight:600; padding:8px 28px; }
 .team-h { font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:#0f2137;margin-bottom:10px; }
 .team-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px; }
@@ -519,7 +522,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
   <input class="client-name-input" id="version-note" type="text" placeholder="Version note (optional) e.g. After debt consolidation" maxlength="80" style="margin-left:auto;max-width:340px;flex:1 1 200px;">
 </div>
 <div class="view-banner" id="view-banner"></div>
-<div class="demo-banner">Preview mode with made-up sample data. Nothing is saved to the cloud; changes stay in this browser only.</div>
+<div class="demo-banner"><span>Demo with made-up sample data. Nothing is saved to the cloud; changes stay in this browser only.</span><a class="demo-signup" href="auth.html#signup">Like it? Create your free account &rarr;</a></div>
 
 <div class="app-body">
 
@@ -2651,7 +2654,7 @@ async function autoLoadLatest() {
     var v = data[0];
     applyBudget(v.data || {}, null);
     var when = new Date(v.updated_at).toLocaleString('en-AU', { day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit' });
-    showToast('Welcome back \u2014 loaded your last saved budget (' + when + ')', 'success');
+    showToast(DEMO ? 'Demo loaded \u2014 a made-up sample family. Click around and change anything; nothing is saved.' : 'Welcome back \u2014 loaded your last saved budget (' + when + ')', 'success');
   } catch (e) { /* ignore: page simply stays empty */ }
 }
 

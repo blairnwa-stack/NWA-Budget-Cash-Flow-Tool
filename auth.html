@@ -116,6 +116,14 @@
     }
     .msg.error   { background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; display: block; }
     .msg.success { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; display: block; }
+    .demo-cta { margin-top: 20px; padding-top: 18px; border-top: 1px solid #e2e8f0; text-align: center; }
+    .btn-demo {
+      display: block; width: 100%; padding: 11px; background: #fff; color: #2563eb;
+      border: 1.5px solid #bfdbfe; border-radius: 7px; font-size: 0.86rem; font-weight: 600;
+      font-family: inherit; cursor: pointer; text-decoration: none; transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-demo:hover { background: #eff6ff; border-color: #93c5fd; }
+    .demo-note { font-size: 0.68rem; color: #94a3b8; margin-top: 7px; line-height: 1.45; }
     .powered {
       margin-top: 28px;
       font-size: 0.66rem;
@@ -154,6 +162,11 @@
       <span id="toggle-text">Don't have an account?</span>
       <a onclick="toggleMode()" id="toggle-link">Sign up</a>
     </div>
+
+    <div class="demo-cta">
+      <a class="btn-demo" href="index.html?demo">Try the demo &mdash; no account needed</a>
+      <div class="demo-note">Explore the tool with a made-up sample family. Nothing you enter in the demo is saved or sent anywhere.</div>
+    </div>
   </div>
 
   <div class="card" id="recovery-card" style="display:none;">
@@ -177,6 +190,7 @@
   // Password-recovery link? Show the new-password form instead of redirecting
   let recovering = /type=recovery/.test(window.location.hash);
   if (recovering) showRecovery();
+  else if (window.location.hash === '#signup') toggleMode();
   sb.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') { recovering = true; showRecovery(); } });
 
   // Already logged in? Go straight to app
