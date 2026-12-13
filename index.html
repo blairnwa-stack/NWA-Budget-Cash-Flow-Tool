@@ -492,6 +492,32 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
   .loan-left > div { grid-template-columns:minmax(0,1fr) !important; }
 }
 .loan-layout{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:26px;align-items:start;margin-top:6px}.loan-right #loan-out{margin-top:2px!important}@media(max-width:960px){.loan-layout{grid-template-columns:1fr}}
+
+/* ── Client guide: "why" buttons, welcome pop-up ── */
+button.why { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; border:1.5px solid #93c5fd; background:#eff6ff; color:#2563eb; font:italic 700 10px/1 Georgia,serif; cursor:pointer; padding:0; margin-left:6px; vertical-align:middle; flex:none; text-transform:none; letter-spacing:0; }
+button.why:hover, button.why.on { background:#2563eb; color:#fff; border-color:#2563eb; }
+button.why.light { border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.12); color:#fff; }
+button.why.light:hover, button.why.light.on { background:#fff; color:#0f2137; }
+#why-pop { position:fixed; z-index:100002; width:300px; max-width:calc(100vw - 16px); background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 15px; box-shadow:0 12px 36px rgba(15,33,55,.22); font-family:Inter,system-ui,sans-serif; font-size:.76rem; line-height:1.5; color:#334155; }
+#why-pop .wt { font-weight:800; color:#0f2137; font-size:.84rem; margin-bottom:6px; }
+#why-pop .wl { font-size:.6rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:#2563eb; margin-top:8px; }
+#why-pop .wl.y { color:#15803d; }
+#gd { position:fixed; inset:0; background:rgba(15,33,55,.6); z-index:100001; display:flex; align-items:center; justify-content:center; padding:14px; font-family:Inter,system-ui,sans-serif; }
+#gd .gd-box { background:#fff; border-radius:16px; width:560px; max-width:100%; max-height:92vh; display:flex; flex-direction:column; box-shadow:0 24px 70px rgba(0,0,0,.35); }
+#gd .gd-body { padding:24px 26px 8px; overflow:auto; }
+#gd .gd-ico { font-size:1.9rem; line-height:1; margin-bottom:10px; }
+#gd h3 { margin:0 0 6px; font-size:1.2rem; color:#0f2137; }
+#gd .gd-sub { font-size:.84rem; color:#64748b; line-height:1.55; margin-bottom:12px; }
+#gd ul, #gd ol { margin:0; padding-left:20px; font-size:.82rem; color:#334155; line-height:1.6; }
+#gd li { margin-bottom:6px; }
+#gd .gd-tip { margin-top:12px; background:#ecfdf5; border:1.5px solid #a7f3d0; color:#065f46; border-radius:10px; padding:9px 12px; font-size:.77rem; line-height:1.5; }
+#gd .gd-foot { padding:14px 26px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+#gd .gd-dots { display:flex; gap:6px; }
+#gd .gd-dots span { width:8px; height:8px; border-radius:50%; background:#e2e8f0; cursor:pointer; }
+#gd .gd-dots span.on { background:#16a34a; }
+#gd .gd-b { border:1.5px solid #e2e8f0; background:#fff; color:#475569; border-radius:9px; padding:9px 16px; font-weight:700; font-size:.8rem; font-family:inherit; cursor:pointer; }
+#gd .gd-p { border:none; background:#16a34a; color:#fff; border-radius:9px; padding:9px 20px; font-weight:700; font-size:.8rem; font-family:inherit; cursor:pointer; }
+#gd .gd-x { background:none; border:none; font-size:1.5rem; color:#94a3b8; cursor:pointer; line-height:1; float:right; margin:-8px -8px 0 0; }
 </style>
 </head>
 <body>
@@ -505,6 +531,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
     <div class="btn-row" style="align-items:center;gap:12px;">
       <span id="user-email" style="font-size:0.72rem;color:#94a3b8;"></span>
       <button class="btn" id="btn-clients" style="display:none;background:#7c3aed;color:#fff" onclick="openClients()">&#128101; Clients</button>
+      <button class="btn" id="btn-guide" style="background:#fff;color:#0f2137;border:1.5px solid #cbd5e1" onclick="guideOpen()" title="What to do and why">&#10067; How it works</button>
       <button class="btn" style="background:#475569;color:#fff" onclick="openWizard()">Budget Wizard</button>
       <button class="btn green" onclick="saveToCloud()">&#9729; Save</button>
       <button class="btn teal"  onclick="loadFromCloud()">&#9729; Load</button>
@@ -545,7 +572,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
 
 <!-- Net Bar -->
 <div class="net-bar">
-  <div class="net-bar-title">Net Position — Income minus Expenses</div>
+  <div class="net-bar-title">Net Position — Income minus Expenses<button type="button" class="why light" data-why="net" title="Why this matters" aria-label="Why this matters">i</button></div>
   <div class="net-item"><span class="net-item-label">Yearly</span><span class="net-item-val neutral" id="net-yearly">—</span></div>
   <div class="net-item"><span class="net-item-label">Monthly</span><span class="net-item-val neutral" id="net-monthly">—</span></div>
   <div class="net-item"><span class="net-item-label">Fortnightly</span><span class="net-item-val neutral" id="net-fortnightly">—</span></div>
@@ -560,8 +587,9 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
   <div class="col-left">
     <div class="section">
       <div class="section-header">
-        <div class="section-title expense-title">&#9660; Expenses</div>
+        <div class="section-title expense-title">&#9660; Expenses<button type="button" class="why" data-why="expenses" title="Why this matters" aria-label="Why this matters">i</button></div>
         <div class="section-btns">
+          <button type="button" class="why" data-why="liab" title="Why this matters" aria-label="Why this matters">i</button>
           <button class="btn" style="border:1.5px solid var(--blue);color:var(--blue);background:#fff" onclick="addDebtRow()">+ Add Liability</button>
           <button class="btn green" onclick="addExpenseRow()">+ Add Expense</button>
           <button class="btn red"   onclick="clearSection('expense')">Clear</button>
@@ -593,7 +621,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
           </tfoot>
         </table>
       </div>
-      <p class="hint">Type in any time period to auto-calculate the others. Teal = calculated.</p>
+      <p class="hint">Type in any time period to auto-calculate the others. Teal = calculated.<button type="button" class="why" data-why="freq" title="Why this matters" aria-label="Why this matters">i</button></p>
     </div>
   </div>
 
@@ -602,7 +630,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
     <div class="section">
       <div class="section-header">
         <div>
-          <div class="section-title income-title">&#9650; Income</div>
+          <div class="section-title income-title">&#9650; Income<button type="button" class="why" data-why="income" title="Why this matters" aria-label="Why this matters">i</button></div>
           <div style="margin-top:4px;font-size:0.62rem;color:var(--text3);line-height:1.5;">
             Salary / Wage — use <strong style="color:var(--text2);">NETT</strong> figure &nbsp;·&nbsp;
             Investment income — use <strong style="color:var(--text2);">GROSS</strong> figure
@@ -705,7 +733,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
 <div class="page" id="page-al">
   <div style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div>
-      <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;">Assets &amp; Liabilities</div>
+      <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;">Assets &amp; Liabilities<button type="button" class="why" data-why="al" title="Why this matters" aria-label="Why this matters">i</button></div>
       <div style="font-size:0.65rem;color:#94a3b8;margin-top:3px;">What you own and what you owe. Assets are entered here; liabilities come from the <b>Liabilities</b> rows on the Budget tab. Saved with your budget.</div>
     </div>
   </div>
@@ -725,7 +753,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
 <!-- PAGE: Home Loan Calculator -->
 <div class="page" id="page-loan">
   <div style="margin-bottom:16px">
-    <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;">Home Loan Calculator</div>
+    <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;">Home Loan Calculator<button type="button" class="why" data-why="loan" title="Why this matters" aria-label="Why this matters">i</button></div>
     <div style="font-size:0.65rem;color:#94a3b8;margin-top:3px;">See how extra repayments, offsets and lump sums could pay your loan off sooner, then test what-if scenarios.</div>
   </div>
   <div class="ins-card" id="loan-card" style="max-width:1500px;margin:0 auto">
@@ -743,7 +771,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
         <div><label class="ins-lbl">Repayment ($ / month)</label>
           <input class="ins-in" id="loan-pay" type="number" min="0" placeholder="e.g. 3800" oninput="loanOnPayInput()">
           <div style="font-size:0.6rem;color:var(--text3);margin-top:3px" id="loan-pay-note"></div></div>
-        <div><label class="ins-lbl">Offset account balance ($)</label>
+        <div><label class="ins-lbl">Offset account balance ($)<button type="button" class="why" data-why="offset" title="Why this matters" aria-label="Why this matters">i</button></label>
           <input class="ins-in" id="loan-offset" type="number" min="0" placeholder="optional" oninput="loanChanged()">
           <div style="font-size:0.6rem;color:var(--text3);margin-top:3px">Interest is charged on the loan minus this balance</div></div>
         <div style="grid-column:1/-1"><label class="ins-lbl">Repayment frequency</label>
@@ -753,7 +781,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
             <option value="weekly">Weekly (a quarter of the monthly amount)</option>
           </select>
           <div style="font-size:0.6rem;color:var(--text3);margin-top:3px">Fortnightly / weekly = 13 monthly payments a year</div></div>
-        <div style="grid-column:1/-1"><label class="ins-lbl">Extra repayments</label>
+        <div style="grid-column:1/-1"><label class="ins-lbl">Extra repayments<button type="button" class="why" data-why="extra" title="Why this matters" aria-label="Why this matters">i</button></label>
           <select class="ins-in" id="loan-mode" onchange="loanChanged()">
             <option value="none">No extra repayments</option>
             <option value="surplus">Use my monthly surplus</option>
@@ -788,7 +816,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
 <div class="page" id="page-team">
   <div style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div>
-      <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;">Professional Team</div>
+      <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;">Professional Team<button type="button" class="why" data-why="team" title="Why this matters" aria-label="Why this matters">i</button></div>
       <div id="team-desc" style="font-size:0.65rem;color:#94a3b8;margin-top:3px;">Choose the specialists supporting your strategy. They appear in your team below and are saved with your budget.</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -809,7 +837,7 @@ button.btn.navy, button.btn.navy:hover { background:#0f2137 !important; border-c
 <div class="page" id="page-page2">
   <div style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
     <div>
-      <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;">Cash Flow Structure</div>
+      <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;">Cash Flow Structure<button type="button" class="why" data-why="cash" title="Why this matters" aria-label="Why this matters">i</button></div>
       <div style="font-size:0.65rem;color:#94a3b8;margin-top:3px;" id="cf-hint">Amounts show what each offset needs to receive per month. Diagram updates automatically from your expense categories on the Budget tab.</div>
     </div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -2117,30 +2145,57 @@ function addTeamCard(seed) {
 // ── Strategy Set-Up progress ─────────────────────────────────────
 var SS = { budget: false, cash: false };
 function ssTeamDone() { return !!teamDone && (teamSel.length > 0 || document.querySelectorAll('#team-mine .team-custom').length > 0); }
-function ssDone() { return [SS.budget, SS.cash, ssTeamDone()]; }
+function ssAuto() {
+  var inc = sectionTotals('income-tbody'), exp = sectionTotals('expense-tbody');
+  var assets = (typeof AL !== 'undefined' && AL.assets || []).some(function(a){ return parseFloat(a.val) > 0; });
+  return { inc: inc.any && inc.tots.yearly > 0, exp: exp.any && exp.tots.yearly > 0, assets: assets };
+}
+// Steps: [label, why, tab, kind]  kind = auto key, or 'm:budget' / 'm:cash' for manual ticks
+var SS_STEPS = [
+  ['Enter your income', 'Your take-home pay sets how much you have to put to work each month.', 'budget', 'inc'],
+  ['Enter your expenses and debts', 'Real spending (not guesses) shows your true surplus, and it’s what lenders check against your statements.', 'budget', 'exp'],
+  ['Add your assets', 'What you own (home, super, savings, cars) shows your equity and net worth, the starting point for your strategy.', 'al', 'assets'],
+  ['I’ve checked my budget is complete', 'Missed costs like insurance, rego, school fees and holidays overstate your surplus and borrowing power.', 'budget', 'm:budget'],
+  ['My offsets and transfers / direct debits are set up', 'Automating your cash flow keeps the plan running on its own, and money sitting in an offset reduces interest every day.', 'page2', 'm:cash'],
+  ['I’ve added my professional team', 'Your broker, accountant and planner work together on one strategy. Ticks when you press Finish Team Setup.', 'team', 'team']
+];
+function ssDone() {
+  var a = ssAuto();
+  return SS_STEPS.map(function(st){ var k = st[3];
+    return k === 'm:budget' ? SS.budget : k === 'm:cash' ? SS.cash : k === 'team' ? ssTeamDone() : !!a[k]; });
+}
+var ssWasComplete = false;
 function ssRender() {
-  var d = ssDone(), n = d.filter(Boolean).length, pct = Math.round(n / 3 * 100);
+  var d = ssDone(), tot = d.length, n = d.filter(Boolean).length, pct = Math.round(n / tot * 100);
   var f = document.getElementById('ss-fill'); if (!f) return;
   f.style.width = pct + '%'; document.getElementById('ss-pct').textContent = pct + '%';
-  f.style.background = n === 3 ? '#16a34a' : '#2563eb';
-  document.getElementById('ss-nav').style.borderColor = n === 3 ? '#16a34a' : '#e2e8f0';
+  f.style.background = n === tot ? '#16a34a' : '#2563eb';
+  document.getElementById('ss-nav').style.borderColor = n === tot ? '#16a34a' : '#e2e8f0';
   var pop = document.getElementById('ss-pop'); if (pop) ssPopFill(pop);
+  return n === tot;
 }
 function ssPopFill(pop) {
-  var d = ssDone();
-  var row = function(i, label, sub, go, manual) {
+  var d = ssDone(), n = d.filter(Boolean).length;
+  var rows = SS_STEPS.map(function(st, i) {
+    var manual = st[3].indexOf('m:') === 0;
     return '<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f1f5f9">'
-      + (manual ? '<input type="checkbox" ' + (d[i] ? 'checked ' : '') + 'onchange="ssSet(' + i + ',this.checked)" style="margin-top:3px;width:17px;height:17px;accent-color:#16a34a;cursor:pointer">'
-                : '<span style="margin-top:2px;width:17px;height:17px;border-radius:4px;border:2px solid ' + (d[i] ? '#16a34a' : '#cbd5e1') + ';background:' + (d[i] ? '#16a34a' : '#fff') + ';color:#fff;font-size:11px;line-height:13px;text-align:center;flex:none">' + (d[i] ? '\u2713' : '') + '</span>')
-      + '<div><div style="font-weight:600;font-size:.8rem;color:#0f2137">' + label + '</div><div style="font-size:.7rem;color:#64748b;margin-top:2px">' + sub + ' <a href="#" onclick="document.getElementById(\'ss-pop\').remove();switchTab(\'' + go + '\');return false" style="color:#2563eb;font-weight:600;text-decoration:none">Go &rarr;</a></div></div></div>';
-  };
-  pop.innerHTML = '<div style="font-weight:800;color:#0f2137;font-size:.86rem;margin-bottom:2px">Strategy Set-Up</div><div style="font-size:.72rem;color:#64748b;margin-bottom:4px">Tick each step once you\u2019ve completed it.</div>'
-    + row(0, 'I\u2019ve completed my budget', 'All income and expenses entered.', 'budget', true)
-    + row(1, 'My offsets and transfers / direct debits are set up', 'As shown in the Cash Flow Structure.', 'page2', true)
-    + row(2, 'I\u2019ve added my professional team', 'Ticks automatically when you press Finish Team Setup.', 'team', false)
-    + (d.every(Boolean) ? '<div style="margin-top:10px;font-size:.78rem;font-weight:700;color:#15803d">\u2713 Strategy set-up complete \u2014 remember to Save.</div>' : '');
+      + (manual ? '<input type="checkbox" ' + (d[i] ? 'checked ' : '') + 'onchange="ssSet(\'' + st[3].slice(2) + '\',this.checked)" style="margin-top:3px;width:17px;height:17px;accent-color:#16a34a;cursor:pointer;flex:none">'
+                : '<span style="margin-top:2px;width:17px;height:17px;border-radius:4px;border:2px solid ' + (d[i] ? '#16a34a' : '#cbd5e1') + ';background:' + (d[i] ? '#16a34a' : '#fff') + ';color:#fff;font-size:11px;line-height:13px;text-align:center;flex:none;box-sizing:border-box">' + (d[i] ? '✓' : '') + '</span>')
+      + '<div><div style="font-weight:600;font-size:.8rem;color:' + (d[i] ? '#64748b' : '#0f2137') + '">' + (i + 1) + '. ' + st[0] + '</div>'
+      + '<div style="font-size:.7rem;color:#64748b;margin-top:2px;line-height:1.45"><b style="color:#15803d">Why:</b> ' + st[1] + ' <a href="#" onclick="document.getElementById(\'ss-pop\').remove();switchTab(\'' + st[2] + '\');return false" style="color:#2563eb;font-weight:600;text-decoration:none;white-space:nowrap">Go &rarr;</a></div></div></div>';
+  }).join('');
+  pop.innerHTML = '<div style="font-weight:800;color:#0f2137;font-size:.86rem;margin-bottom:2px">Strategy Set-Up — ' + n + ' of ' + d.length + ' done</div>'
+    + '<div style="font-size:.72rem;color:#64748b;margin-bottom:4px">Steps 1–3 tick themselves as you fill things in. Tick 4 and 5 yourself once done.</div>'
+    + rows
+    + (n === d.length ? '<div style="margin-top:10px;font-size:.78rem;font-weight:700;color:#15803d">✓ Strategy set-up complete — remember to Save.</div>'
+                      : '<div style="margin-top:10px;font-size:.72rem;color:#64748b">Save as you go: your Wealth Strategist sees your latest saved version before your next meeting.</div>');
 }
-function ssSet(i, v) { if (i === 0) SS.budget = v; if (i === 1) SS.cash = v; ssRender(); if (ssDone().every(Boolean)) showToast('Strategy set-up complete \u2014 remember to Save', 'success'); }
+function ssSet(k, v) { if (k === 'budget') SS.budget = v; if (k === 'cash') SS.cash = v; ssCheck(); }
+// Re-check after edits; celebrate once when everything is done.
+function ssCheck() { var done = ssRender(); if (done && !ssWasComplete) showToast('Strategy set-up complete — remember to Save', 'success'); ssWasComplete = !!done; }
+var ssTimer = null;
+document.addEventListener('input', function(){ clearTimeout(ssTimer); ssTimer = setTimeout(ssCheck, 400); });
+document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('button')) { clearTimeout(ssTimer); ssTimer = setTimeout(ssCheck, 400); } });
 function ssToggle(e) {
   e.stopPropagation(); var old = document.getElementById('ss-pop'); if (old) { old.remove(); return; }
   var b = document.getElementById('ss-nav').getBoundingClientRect(), pop = document.createElement('div'); pop.id = 'ss-pop';
@@ -2172,7 +2227,7 @@ function setGoalData(g) {
   g = g || {};
   ['name','target','saved','monthly'].forEach(function(k){ var e = document.getElementById('goal-'+k); if (e) e.value = g[k] || ''; });
   var r = document.getElementById('redirect-amt'); if (r) r.value = g.redirect || '';
-  setLoanData(g.loan); setTeamData(g.team); SS = { budget: !!(g.ss && g.ss.budget), cash: !!(g.ss && g.ss.cash) }; ssRender(); WI_BAL = (g.wib && typeof g.wib === 'object') ? g.wib : {}; wiSig = ''; alSet(g.al);
+  setLoanData(g.loan); setTeamData(g.team); SS = { budget: !!(g.ss && g.ss.budget), cash: !!(g.ss && g.ss.cash) }; setTimeout(function(){ ssWasComplete = !!ssRender(); }, 0); WI_BAL = (g.wib && typeof g.wib === 'object') ? g.wib : {}; wiSig = ''; alSet(g.al);
 }
 function calcInsights() {
   var inc = sectionTotals('income-tbody'), exp = sectionTotals('expense-tbody');
@@ -2637,6 +2692,96 @@ window.addEventListener('beforeunload', function(e) {
   if (savedSnap !== null && budgetSnap() !== savedSnap) { e.preventDefault(); e.returnValue = ''; }
 });
 
+
+// ── Client guide: "why" popovers ─────────────────────────────────
+var WHY = {
+  net: ['Net position (your surplus)', 'Your income minus all your expenses, in any time period.', 'This surplus is the engine of your strategy: it’s what can pay your loan down faster, build savings or fund an investment. Lenders also look at it when deciding how much you can borrow.'],
+  expenses: ['Expenses', 'Everything you spend: bills, living costs, lifestyle and the repayments on your debts.', 'Being thorough here matters most. Use your last 3 months of bank and card statements, and include irregular costs (rego, insurance, school fees, gifts, holidays) by entering them yearly. Understating expenses makes your surplus and borrowing power look better than they are.'],
+  liab: ['Liabilities', 'Your debts: home and investment loans, car and personal loans, credit cards, HECS-HELP.', 'Each debt’s repayment comes out of your budget. For credit cards, lenders count the full limit, not just what you owe, so a card you never use can still reduce what you can borrow. Closing unused cards can help.'],
+  freq: ['Any time period', 'Enter a figure weekly, fortnightly, monthly or yearly and the others calculate for you.', 'Enter each item in the period you actually pay it (e.g. rego yearly, groceries weekly). That avoids rounding errors and makes it easy to check against your statements.'],
+  income: ['Income', 'Salary and wages, rent, government payments and other income.', 'Use your NETT pay (what lands in your account after tax) so the budget matches your real cash flow. Use GROSS for investment income like rent, because its costs and tax are handled separately.'],
+  al: ['Assets & Liabilities', 'What you own (home, investment properties, super, savings, cars, shares) and what you owe.', 'Together they give your net worth and the equity in your property. Equity and super are often what make the next step in your strategy possible, so rough values are fine to start.'],
+  loan: ['Home Loan Calculator', 'Shows when your loan will be paid off, and how much interest you’ll pay.', 'Try extra repayments, an offset balance or a lump sum to see how many years and how much interest you could save. It uses your budget surplus, so the more accurate your budget, the more useful this is.'],
+  offset: ['Offset account', 'A transaction or savings account linked to your home loan.', 'Every dollar in it reduces the balance you pay interest on, so keeping your savings and pay there saves interest every day while the money stays available.'],
+  extra: ['Extra repayments', 'Anything you pay above the minimum repayment.', 'Even a small extra amount early in the loan cuts years off it, because it reduces the balance that interest is charged on. "Use my monthly surplus" shows what your budget can afford.'],
+  cash: ['Cash Flow Structure', 'A diagram of how your pay flows into separate accounts and offsets for bills, living costs and savings.', 'Setting up automatic transfers and direct debits to match means bills are always covered, spending stays on track, and every spare dollar sits in an offset reducing interest, without you having to think about it.'],
+  team: ['Professional Team', 'The specialists supporting your strategy: broker, accountant, financial planner, solicitor.', 'A strategy works best when everyone involved knows the plan. Choosing your team here lets us connect you with the right people at the right time.']
+};
+function whyClose() { var p = document.getElementById('why-pop'); if (p) p.remove(); document.querySelectorAll('button.why.on').forEach(function(b){ b.classList.remove('on'); }); }
+document.addEventListener('click', function(e) {
+  var b = e.target.closest && e.target.closest('button.why');
+  if (!b) { if (!(e.target.closest && e.target.closest('#why-pop'))) whyClose(); return; }
+  e.preventDefault(); e.stopPropagation();
+  var sp = document.getElementById('ss-pop'); if (sp && !sp.contains(b)) sp.remove();
+  var was = b.classList.contains('on'); whyClose(); if (was) return;
+  var w = WHY[b.dataset.why]; if (!w) return;
+  var p = document.createElement('div'); p.id = 'why-pop';
+  p.innerHTML = '<div class="wt">' + w[0] + '</div><div class="wl">What</div><div>' + w[1] + '</div><div class="wl y">Why it matters</div><div>' + w[2] + '</div>';
+  document.body.appendChild(p); b.classList.add('on');
+  var r = b.getBoundingClientRect(), pw = p.offsetWidth, ph = p.offsetHeight;
+  var left = Math.max(8, Math.min(r.left - 20, window.innerWidth - pw - 8));
+  var top = r.bottom + 8; if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 8);
+  p.style.left = left + 'px'; p.style.top = top + 'px';
+}, true);
+window.addEventListener('scroll', whyClose, true);
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') whyClose(); });
+
+// ── Client guide: welcome pop-up ─────────────────────────────────
+var GD_SLIDES = [
+  { ico: '👋', t: 'Welcome — why your budget matters', sub: 'Your budget is the foundation of your wealth strategy. A few minutes getting it right makes everything after it more accurate.',
+    body: '<ul><li><b>It shows your real surplus</b>: the money left each month that can pay your loan down faster, build savings or fund an investment.</li>'
+      + '<li><b>It drives your borrowing power</b>: lenders assess your income, living costs and debts. Accurate figures now mean no surprises later.</li>'
+      + '<li><b>It lets us model your strategy</b>: your Wealth Strategist uses it to show what’s achievable and how fast.</li></ul>' },
+  { ico: '📂', t: 'What you’ll need', sub: 'Allow about 30–45 minutes. Having these handy makes it quick:',
+    body: '<ul><li>Your last 3 months of bank and credit card statements</li><li>Your payslips (or your take-home pay)</li>'
+      + '<li>Loan statements: balance, interest rate and repayment</li><li>Your credit card limits</li><li>Rough values of your home, cars, super and savings</li></ul>'
+      + '<div class="gd-tip"><b>Don’t have everything?</b> Start anyway. Enter your best estimate and update it later.</div>' },
+  { ico: '🧭', t: 'How it works', sub: 'Work through the tabs in this order:',
+    body: '<ol><li><b>Budget Wizard</b>: answer a few questions and it pre-fills your budget.</li>'
+      + '<li><b>Budget</b>: your income (use NETT pay) and every expense and debt. Type in any period and the rest calculate.</li>'
+      + '<li><b>Assets &amp; Liabilities</b>: add what you own.</li>'
+      + '<li><b>Cash Flow Structure</b>: see how your money should flow between accounts and offsets.</li>'
+      + '<li><b>Professional Team</b>: choose the specialists supporting you.</li></ol>'
+      + '<div class="gd-tip">Look for the <button type="button" class="why" data-why="net" style="margin:0 2px">i</button> buttons: they explain what each part is and <b>why it matters</b>.</div>' },
+  { ico: '✅', t: 'Track your progress and save', sub: 'You don’t have to finish in one go.',
+    body: '<ul><li>The <b>Strategy Set-Up</b> bar next to the tabs ticks off each step as you go. Click it to see what’s left, and why each step matters.</li>'
+      + '<li>Press <b>Save</b> often. Each save keeps a version, so nothing is lost.</li>'
+      + '<li>Before your next meeting, your Wealth Strategist reviews your latest saved budget and comes prepared.</li></ul>'
+      + '<div class="gd-tip">You can reopen this guide any time with <b>How it works</b> at the top of the page.</div>' }
+];
+var GD_I = 0, GD_THEN = null, IS_ADVISOR = false;
+function guideKey() { return 'budgetGuideSeen:' + (DEMO ? 'demo' : (currentUserId || '')); }
+function guideSeen() { try { return !!localStorage.getItem(guideKey()); } catch (e) { return true; } }
+// Show automatically once per client (never for advisors outside the demo). then() runs after it closes.
+function guideAuto(then) {
+  if ((IS_ADVISOR && !DEMO) || guideSeen()) { if (then) then(); return; }
+  guideOpen(then);
+}
+function guideOpen(then) {
+  GD_I = 0; GD_THEN = typeof then === 'function' ? then : null;
+  var old = document.getElementById('gd'); if (old) old.remove();
+  var m = document.createElement('div'); m.id = 'gd';
+  m.innerHTML = '<div class="gd-box" role="dialog" aria-modal="true"><div class="gd-body" id="gd-body"></div><div class="gd-foot"><div class="gd-dots" id="gd-dots"></div><div style="display:flex;gap:8px"><button type="button" class="gd-b" id="gd-back">Back</button><button type="button" class="gd-p" id="gd-next">Next</button></div></div></div>';
+  m.addEventListener('click', function(e){ if (e.target === m) guideClose(); });
+  document.body.appendChild(m);
+  document.getElementById('gd-back').onclick = function(){ if (GD_I > 0) { GD_I--; guideRender(); } };
+  document.getElementById('gd-next').onclick = function(){ if (GD_I < GD_SLIDES.length - 1) { GD_I++; guideRender(); } else guideClose(); };
+  guideRender();
+}
+function guideRender() {
+  var sl = GD_SLIDES[GD_I], last = GD_I === GD_SLIDES.length - 1;
+  document.getElementById('gd-body').innerHTML = '<button type="button" class="gd-x" onclick="guideClose()" title="Close">&times;</button><div class="gd-ico">' + sl.ico + '</div><h3>' + sl.t + '</h3><div class="gd-sub">' + sl.sub + '</div>' + sl.body;
+  document.getElementById('gd-dots').innerHTML = GD_SLIDES.map(function(_, i){ return '<span class="' + (i === GD_I ? 'on' : '') + '" onclick="GD_I=' + i + ';guideRender()"></span>'; }).join('');
+  document.getElementById('gd-back').style.visibility = GD_I ? 'visible' : 'hidden';
+  document.getElementById('gd-next').textContent = last ? (GD_THEN ? 'Start the Budget Wizard' : 'Get started') : 'Next';
+}
+function guideClose() {
+  var m = document.getElementById('gd'); if (m) m.remove(); whyClose();
+  try { localStorage.setItem(guideKey(), '1'); } catch (e) {}
+  var t = GD_THEN; GD_THEN = null; if (t) t();
+}
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.getElementById('gd')) guideClose(); });
+
 // ── Check auth ────────────────────────────────────────────────────
 async function checkAuth() {
   const { data } = await sb.auth.getSession();
@@ -2649,7 +2794,7 @@ async function checkAuth() {
   // Advisor check — only users listed in the "advisors" table see the Clients button
   try {
     const { data: adv } = await sb.from('advisors').select('user_id').eq('user_id', currentUserId);
-    if (adv && adv.length) document.getElementById('btn-clients').style.display = '';
+    if (adv && adv.length) { IS_ADVISOR = true; document.getElementById('btn-clients').style.display = ''; }
   } catch (e) { /* advisors table not set up — ignore */ }
   autoLoadLatest();
 }
@@ -2661,9 +2806,10 @@ async function autoLoadLatest() {
     // never overwrite anything the person has already started typing
     var touched = Array.prototype.some.call(document.querySelectorAll('#income-tbody input, #expense-tbody input, #client-first, #client-last'), function(i){ return i.value !== ''; });
     if (touched) return;
-    if (!data || !data.length) { openWizard(true); return; }   // first-time user: guide them through setup
+    if (!data || !data.length) { guideAuto(function(){ openWizard(true); }); return; }   // first-time user: welcome guide, then the setup wizard
     var v = data[0];
     applyBudget(v.data || {}, null);
+    setTimeout(function(){ guideAuto(); }, 600);
     var when = new Date(v.updated_at).toLocaleString('en-AU', { day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit' });
     showToast(DEMO ? 'Demo loaded \u2014 a made-up sample family. Click around and change anything; nothing is saved.' : 'Welcome back \u2014 loaded your last saved budget (' + when + ')', 'success');
   } catch (e) { /* ignore: page simply stays empty */ }
